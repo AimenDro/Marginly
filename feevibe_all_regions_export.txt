@@ -1,0 +1,538 @@
+========================================================================================
+           FEEVIBE — 5 REGIONS VERIFIED CALCULATION EXPORT (2026 RATES)          
+========================================================================================
+
+########################################################################################
+  REGION: United States (US) — Currency: $ (USD)
+  Official Source: eBay US Seller Center Fee Guide (2026)
+########################################################################################
+
+>>> US Scenario 1: Standard General (No Store, Above Standard)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          $100.00
+    • Shipping Charged:    $10.00
+    • Total Sale Revenue:  $110.00
+    • Item Cost:           $50.00
+    • Shipping Cost Paid:  $10.00
+    • Seller Type:         standard
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  13.600%
+    • Final Value Fee:     $14.96
+    • Fixed Per-Order Fee: $0.40
+    • Total eBay Fees:     $15.36
+    • Total Direct Costs:  $60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          $34.64
+    • Profit Margin:       31.49%
+    • ROI:                 57.73%
+    • Break-Even Price:    $59.91
+
+>>> US Scenario 2: Basic Store + Top Rated (10% FVF discount)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          $100.00
+    • Shipping Charged:    $10.00
+    • Total Sale Revenue:  $110.00
+    • Item Cost:           $50.00
+    • Shipping Cost Paid:  $10.00
+    • Seller Type:         standard
+    • Store Subscription:  basic
+    • Performance Level:   top_rated
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  11.430%
+    • Final Value Fee:     $12.57
+    • Fixed Per-Order Fee: $0.40
+    • Total eBay Fees:     $12.97
+    • Total Direct Costs:  $60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          $37.03
+    • Profit Margin:       33.66%
+    • ROI:                 61.71%
+    • Break-Even Price:    $58.19
+
+>>> US Scenario 3: Coins & Paper Money (13.25% specific rate)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          $100.00
+    • Shipping Charged:    $10.00
+    • Total Sale Revenue:  $110.00
+    • Item Cost:           $50.00
+    • Shipping Cost Paid:  $10.00
+    • Seller Type:         standard
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  13.250%
+    • Final Value Fee:     $14.58
+    • Fixed Per-Order Fee: $0.40
+    • Total eBay Fees:     $14.98
+    • Total Direct Costs:  $60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          $35.03
+    • Profit Margin:       31.84%
+    • ROI:                 58.38%
+    • Break-Even Price:    $59.63
+
+>>> US Scenario 4: Low Value Order ($8 + $1 ship <= $10 threshold)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          $8.00
+    • Shipping Charged:    $1.00
+    • Total Sale Revenue:  $9.00
+    • Item Cost:           $2.00
+    • Shipping Cost Paid:  $1.00
+    • Seller Type:         standard
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  13.600%
+    • Final Value Fee:     $1.22
+    • Fixed Per-Order Fee: $0.30
+    • Total eBay Fees:     $1.52
+    • Total Direct Costs:  $3.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          $4.48
+    • Profit Margin:       49.73%
+    • ROI:                 149.20%
+    • Break-Even Price:    $2.82
+
+>>> US Scenario 5: With 11% Promoted Listings Ad Rate
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          $100.00
+    • Shipping Charged:    $0.00
+    • Total Sale Revenue:  $100.00
+    • Item Cost:           $50.00
+    • Shipping Cost Paid:  $10.00
+    • Seller Type:         standard
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    11%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  13.600%
+    • Final Value Fee:     $13.60
+    • Fixed Per-Order Fee: $0.40
+    • Promoted Ad Fee:     $11.00 (11%)
+    • Total eBay Fees:     $25.00
+    • Total Direct Costs:  $60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          $15.00
+    • Profit Margin:       15.00%
+    • ROI:                 25.00%
+    • Break-Even Price:    $80.11
+
+
+########################################################################################
+  REGION: United Kingdom (UK) — Currency: £ (GBP)
+  Official Source: eBay UK Seller Center Rates & Free Selling Policy (2026)
+########################################################################################
+
+>>> UK Scenario 1: Private Seller (0% FVF Policy)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          £100.00
+    • Shipping Charged:    £10.00
+    • Total Sale Revenue:  £110.00
+    • Item Cost:           £50.00
+    • Shipping Cost Paid:  £10.00
+    • Seller Type:         private
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  0.000%
+    • Final Value Fee:     £0.00
+    • Fixed Per-Order Fee: £0.00
+    • Total eBay Fees:     £0.00
+    • Total Direct Costs:  £60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          £50.00
+    • Profit Margin:       45.45%
+    • ROI:                 83.33%
+    • Break-Even Price:    £50.00
+
+>>> UK Scenario 2: Business Seller (12.8% FVF + £0.40 order fee + 0.42% Regulatory fee)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          £100.00
+    • Shipping Charged:    £10.00
+    • Total Sale Revenue:  £110.00
+    • Item Cost:           £50.00
+    • Shipping Cost Paid:  £10.00
+    • Seller Type:         business
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  12.800%
+    • Final Value Fee:     £14.08
+    • Fixed Per-Order Fee: £0.40
+    • Regulatory Fee:      £0.46 (0.42% UK)
+    • Total eBay Fees:     £14.94
+    • Total Direct Costs:  £60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          £35.06
+    • Profit Margin:       31.87%
+    • ROI:                 58.43%
+    • Break-Even Price:    £59.60
+
+>>> UK Scenario 3: Business Shop + Top Rated (Basic Shop -0.9pp + Top Rated -10% FVF)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          £100.00
+    • Shipping Charged:    £10.00
+    • Total Sale Revenue:  £110.00
+    • Item Cost:           £50.00
+    • Shipping Cost Paid:  £10.00
+    • Seller Type:         business
+    • Store Subscription:  basic
+    • Performance Level:   top_rated
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  10.710%
+    • Final Value Fee:     £11.78
+    • Fixed Per-Order Fee: £0.40
+    • Regulatory Fee:      £0.46 (0.42% UK)
+    • Total eBay Fees:     £12.64
+    • Total Direct Costs:  £60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          £37.36
+    • Profit Margin:       33.96%
+    • ROI:                 62.26%
+    • Break-Even Price:    £57.96
+
+>>> UK Scenario 4: Business Low Value Order (£8 + £1 ship <= £10 threshold)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          £8.00
+    • Shipping Charged:    £1.00
+    • Total Sale Revenue:  £9.00
+    • Item Cost:           £2.00
+    • Shipping Cost Paid:  £1.00
+    • Seller Type:         business
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  12.800%
+    • Final Value Fee:     £1.15
+    • Fixed Per-Order Fee: £0.30
+    • Regulatory Fee:      £0.04 (0.42% UK)
+    • Total eBay Fees:     £1.49
+    • Total Direct Costs:  £3.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          £4.51
+    • Profit Margin:       50.11%
+    • ROI:                 150.34%
+    • Break-Even Price:    £2.80
+
+
+########################################################################################
+  REGION: Canada (CA) — Currency: C$ (CAD)
+  Official Source: eBay Canada Selling Fees (2026)
+########################################################################################
+
+>>> CA Scenario 1: Standard General Category (13.6% FVF + C$0.40 order fee)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          C$100.00
+    • Shipping Charged:    C$10.00
+    • Total Sale Revenue:  C$110.00
+    • Item Cost:           C$50.00
+    • Shipping Cost Paid:  C$10.00
+    • Seller Type:         standard
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  13.600%
+    • Final Value Fee:     C$14.96
+    • Fixed Per-Order Fee: C$0.40
+    • Total eBay Fees:     C$15.36
+    • Total Direct Costs:  C$60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          C$34.64
+    • Profit Margin:       31.49%
+    • ROI:                 57.73%
+    • Break-Even Price:    C$59.91
+
+>>> CA Scenario 2: Basic Store + Top Rated (13.6% -> 12.7% -> 11.43%)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          C$100.00
+    • Shipping Charged:    C$10.00
+    • Total Sale Revenue:  C$110.00
+    • Item Cost:           C$50.00
+    • Shipping Cost Paid:  C$10.00
+    • Seller Type:         standard
+    • Store Subscription:  basic
+    • Performance Level:   top_rated
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  11.430%
+    • Final Value Fee:     C$12.57
+    • Fixed Per-Order Fee: C$0.40
+    • Total eBay Fees:     C$12.97
+    • Total Direct Costs:  C$60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          C$37.03
+    • Profit Margin:       33.66%
+    • ROI:                 61.71%
+    • Break-Even Price:    C$58.19
+
+>>> CA Scenario 3: Coins & Paper Money Category (13.25% specific rate)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          C$100.00
+    • Shipping Charged:    C$10.00
+    • Total Sale Revenue:  C$110.00
+    • Item Cost:           C$50.00
+    • Shipping Cost Paid:  C$10.00
+    • Seller Type:         standard
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  13.250%
+    • Final Value Fee:     C$14.58
+    • Fixed Per-Order Fee: C$0.40
+    • Total eBay Fees:     C$14.98
+    • Total Direct Costs:  C$60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          C$35.03
+    • Profit Margin:       31.84%
+    • ROI:                 58.38%
+    • Break-Even Price:    C$59.63
+
+>>> CA Scenario 4: Low Value Order (C$8 + C$1 ship <= C$10 threshold)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          C$8.00
+    • Shipping Charged:    C$1.00
+    • Total Sale Revenue:  C$9.00
+    • Item Cost:           C$2.00
+    • Shipping Cost Paid:  C$1.00
+    • Seller Type:         standard
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  13.600%
+    • Final Value Fee:     C$1.22
+    • Fixed Per-Order Fee: C$0.30
+    • Total eBay Fees:     C$1.52
+    • Total Direct Costs:  C$3.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          C$4.48
+    • Profit Margin:       49.73%
+    • ROI:                 149.20%
+    • Break-Even Price:    C$2.82
+
+
+########################################################################################
+  REGION: Australia (AU) — Currency: A$ (AUD)
+  Official Source: eBay Australia Selling Fees Guide (2026)
+########################################################################################
+
+>>> AU Scenario 1: Private Seller Under AU$25k Threshold (0% FVF Exemption)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          A$100.00
+    • Shipping Charged:    A$10.00
+    • Total Sale Revenue:  A$110.00
+    • Item Cost:           A$50.00
+    • Shipping Cost Paid:  A$10.00
+    • Seller Type:         private
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  0.000%
+    • Final Value Fee:     A$0.00
+    • Fixed Per-Order Fee: A$0.00
+    • Total eBay Fees:     A$0.00
+    • Total Direct Costs:  A$60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          A$50.00
+    • Profit Margin:       45.45%
+    • ROI:                 83.33%
+    • Break-Even Price:    A$50.00
+
+>>> AU Scenario 2: Standard Seller >AU$25k (13.4% FVF + A$0.30 fixed order fee)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          A$100.00
+    • Shipping Charged:    A$10.00
+    • Total Sale Revenue:  A$110.00
+    • Item Cost:           A$50.00
+    • Shipping Cost Paid:  A$10.00
+    • Seller Type:         standard
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  13.400%
+    • Final Value Fee:     A$14.74
+    • Fixed Per-Order Fee: A$0.30
+    • Total eBay Fees:     A$15.04
+    • Total Direct Costs:  A$60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          A$34.96
+    • Profit Margin:       31.78%
+    • ROI:                 58.27%
+    • Break-Even Price:    A$59.63
+
+>>> AU Scenario 3: Featured Store + Top Rated (A$110 total sale)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          A$100.00
+    • Shipping Charged:    A$10.00
+    • Total Sale Revenue:  A$110.00
+    • Item Cost:           A$50.00
+    • Shipping Cost Paid:  A$10.00
+    • Seller Type:         standard
+    • Store Subscription:  basic
+    • Performance Level:   top_rated
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  11.250%
+    • Final Value Fee:     A$12.38
+    • Fixed Per-Order Fee: A$0.30
+    • Total eBay Fees:     A$12.68
+    • Total Direct Costs:  A$60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          A$37.33
+    • Profit Margin:       33.93%
+    • ROI:                 62.21%
+    • Break-Even Price:    A$57.94
+
+
+########################################################################################
+  REGION: Germany (DE) — Currency: € (EUR)
+  Official Source: eBay DE Gebühren für gewerbliche & private Verkäufer (2026)
+########################################################################################
+
+>>> DE Scenario 1: Privatverkäufer (0% Verkaufsprovision)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          €100.00
+    • Shipping Charged:    €10.00
+    • Total Sale Revenue:  €110.00
+    • Item Cost:           €50.00
+    • Shipping Cost Paid:  €10.00
+    • Seller Type:         private
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  0.000%
+    • Final Value Fee:     €0.00
+    • Fixed Per-Order Fee: €0.00
+    • Total eBay Fees:     €0.00
+    • Total Direct Costs:  €60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          €50.00
+    • Profit Margin:       45.45%
+    • ROI:                 83.33%
+    • Break-Even Price:    €50.00
+
+>>> DE Scenario 2: Gewerblicher Verkäufer (€110 total > 10 € threshold -> 0,45 € Bestellgebühr)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          €100.00
+    • Shipping Charged:    €10.00
+    • Total Sale Revenue:  €110.00
+    • Item Cost:           €50.00
+    • Shipping Cost Paid:  €10.00
+    • Seller Type:         business
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  12.000%
+    • Final Value Fee:     €13.20
+    • Fixed Per-Order Fee: €0.45
+    • Total eBay Fees:     €13.65
+    • Total Direct Costs:  €60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          €36.35
+    • Profit Margin:       33.05%
+    • ROI:                 60.58%
+    • Break-Even Price:    €58.69
+
+>>> DE Scenario 3: Basis Shop + Top-Bewertung (110 € Verkauf -> 0,45 € Bestellgebühr)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          €100.00
+    • Shipping Charged:    €10.00
+    • Total Sale Revenue:  €110.00
+    • Item Cost:           €50.00
+    • Shipping Cost Paid:  €10.00
+    • Seller Type:         business
+    • Store Subscription:  basic
+    • Performance Level:   top_rated
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  9.990%
+    • Final Value Fee:     €10.99
+    • Fixed Per-Order Fee: €0.45
+    • Total eBay Fees:     €11.44
+    • Total Direct Costs:  €60.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          €38.56
+    • Profit Margin:       35.06%
+    • ROI:                 64.27%
+    • Break-Even Price:    €57.16
+
+>>> DE Scenario 4: Gewerblich Low-Value Order (€8 + €1 ship = €9 <= 10 € threshold -> 0,35 € Bestellgebühr)
+----------------------------------------------------------------------------------------
+  [INPUTS]
+    • Sold Price:          €8.00
+    • Shipping Charged:    €1.00
+    • Total Sale Revenue:  €9.00
+    • Item Cost:           €2.00
+    • Shipping Cost Paid:  €1.00
+    • Seller Type:         business
+    • Store Subscription:  none
+    • Performance Level:   above_standard
+    • Promoted Ad Rate:    0%
+
+  [CALCULATED RESULTS]
+    • Effective FVF Rate:  12.000%
+    • Final Value Fee:     €1.08
+    • Fixed Per-Order Fee: €0.35
+    • Total eBay Fees:     €1.43
+    • Total Direct Costs:  €3.00
+    ------------------------------------------------------------------------------------
+    • NET PROFIT:          €4.57
+    • Profit Margin:       50.78%
+    • ROI:                 152.33%
+    • Break-Even Price:    €2.81
+
+

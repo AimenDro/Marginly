@@ -1,0 +1,652 @@
+{
+  "US": [
+    {
+      "scenario": "US Scenario 1: Standard General (No Store, Above Standard)",
+      "input": {
+        "region": "US",
+        "categoryId": "most-categories",
+        "sellerType": "standard",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "13.600%",
+        "finalValueFee": 14.96,
+        "perOrderFee": 0.4,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 15.360000000000001,
+        "directCosts": 60,
+        "netProfit": 34.64,
+        "profitMargin": "31.49%",
+        "roi": "57.73%",
+        "breakEvenPrice": 59.907407407407405
+      }
+    },
+    {
+      "scenario": "US Scenario 2: Basic Store + Top Rated (10% FVF discount)",
+      "input": {
+        "region": "US",
+        "categoryId": "most-categories",
+        "sellerType": "standard",
+        "storeSubscription": "basic",
+        "sellerLevel": "top_rated",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "11.430%",
+        "finalValueFee": 12.573,
+        "perOrderFee": 0.4,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 12.973,
+        "directCosts": 60,
+        "netProfit": 37.027,
+        "profitMargin": "33.66%",
+        "roi": "61.71%",
+        "breakEvenPrice": 58.194648300779036
+      }
+    },
+    {
+      "scenario": "US Scenario 3: Coins & Paper Money (13.25% specific rate)",
+      "input": {
+        "region": "US",
+        "categoryId": "coins-paper-money",
+        "sellerType": "standard",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "13.250%",
+        "finalValueFee": 14.575000000000001,
+        "perOrderFee": 0.4,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 14.975000000000001,
+        "directCosts": 60,
+        "netProfit": 35.025000000000006,
+        "profitMargin": "31.84%",
+        "roi": "58.38%",
+        "breakEvenPrice": 59.62536023054756
+      }
+    },
+    {
+      "scenario": "US Scenario 4: Low Value Order ($8 + $1 ship <= $10 threshold)",
+      "input": {
+        "region": "US",
+        "categoryId": "most-categories",
+        "sellerType": "standard",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 8,
+        "shippingCharged": 1,
+        "itemCost": 2,
+        "shippingCost": 1,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 9,
+        "finalValueFeeRateEffective": "13.600%",
+        "finalValueFee": 1.2240000000000002,
+        "perOrderFee": 0.3,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 1.5240000000000002,
+        "directCosts": 3,
+        "netProfit": 4.476,
+        "profitMargin": "49.73%",
+        "roi": "149.20%",
+        "breakEvenPrice": 2.819444444444444
+      }
+    },
+    {
+      "scenario": "US Scenario 5: With 11% Promoted Listings Ad Rate",
+      "input": {
+        "region": "US",
+        "categoryId": "most-categories",
+        "sellerType": "standard",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 100,
+        "shippingCharged": 0,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 11,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 100,
+        "finalValueFeeRateEffective": "13.600%",
+        "finalValueFee": 13.600000000000001,
+        "perOrderFee": 0.4,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 11,
+        "totalFees": 25,
+        "directCosts": 60,
+        "netProfit": 15,
+        "profitMargin": "15.00%",
+        "roi": "25.00%",
+        "breakEvenPrice": 80.10610079575596
+      }
+    }
+  ],
+  "UK": [
+    {
+      "scenario": "UK Scenario 1: Private Seller (0% FVF Policy)",
+      "input": {
+        "region": "UK",
+        "categoryId": "most-categories-uk",
+        "sellerType": "private",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "0.000%",
+        "finalValueFee": 0,
+        "perOrderFee": 0,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 0,
+        "directCosts": 60,
+        "netProfit": 50,
+        "profitMargin": "45.45%",
+        "roi": "83.33%",
+        "breakEvenPrice": 50
+      }
+    },
+    {
+      "scenario": "UK Scenario 2: Business Seller (12.8% FVF + £0.40 order fee + 0.42% Regulatory fee)",
+      "input": {
+        "region": "UK",
+        "categoryId": "most-categories-uk",
+        "sellerType": "business",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "12.800%",
+        "finalValueFee": 14.08,
+        "perOrderFee": 0.4,
+        "regulatoryFee": 0.46199999999999997,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 14.942,
+        "directCosts": 60,
+        "netProfit": 35.05799999999999,
+        "profitMargin": "31.87%",
+        "roi": "58.43%",
+        "breakEvenPrice": 59.60129061995852
+      }
+    },
+    {
+      "scenario": "UK Scenario 3: Business Shop + Top Rated (Basic Shop -0.9pp + Top Rated -10% FVF)",
+      "input": {
+        "region": "UK",
+        "categoryId": "most-categories-uk",
+        "sellerType": "business",
+        "storeSubscription": "basic",
+        "sellerLevel": "top_rated",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "10.710%",
+        "finalValueFee": 11.781000000000002,
+        "perOrderFee": 0.4,
+        "regulatoryFee": 0.46199999999999997,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 12.643000000000002,
+        "directCosts": 60,
+        "netProfit": 37.357,
+        "profitMargin": "33.96%",
+        "roi": "62.26%",
+        "breakEvenPrice": 57.964442444019355
+      }
+    },
+    {
+      "scenario": "UK Scenario 4: Business Low Value Order (£8 + £1 ship <= £10 threshold)",
+      "input": {
+        "region": "UK",
+        "categoryId": "most-categories-uk",
+        "sellerType": "business",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 8,
+        "shippingCharged": 1,
+        "itemCost": 2,
+        "shippingCost": 1,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 9,
+        "finalValueFeeRateEffective": "12.800%",
+        "finalValueFee": 1.1520000000000001,
+        "perOrderFee": 0.3,
+        "regulatoryFee": 0.0378,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 1.4898000000000002,
+        "directCosts": 3,
+        "netProfit": 4.510199999999999,
+        "profitMargin": "50.11%",
+        "roi": "150.34%",
+        "breakEvenPrice": 2.8027195206268725
+      }
+    }
+  ],
+  "CA": [
+    {
+      "scenario": "CA Scenario 1: Standard General Category (13.6% FVF + C$0.40 order fee)",
+      "input": {
+        "region": "CA",
+        "categoryId": "ca-standard",
+        "sellerType": "standard",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "13.600%",
+        "finalValueFee": 14.96,
+        "perOrderFee": 0.4,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 15.360000000000001,
+        "directCosts": 60,
+        "netProfit": 34.64,
+        "profitMargin": "31.49%",
+        "roi": "57.73%",
+        "breakEvenPrice": 59.907407407407405
+      }
+    },
+    {
+      "scenario": "CA Scenario 2: Basic Store + Top Rated (13.6% -> 12.7% -> 11.43%)",
+      "input": {
+        "region": "CA",
+        "categoryId": "ca-standard",
+        "sellerType": "standard",
+        "storeSubscription": "basic",
+        "sellerLevel": "top_rated",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "11.430%",
+        "finalValueFee": 12.573,
+        "perOrderFee": 0.4,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 12.973,
+        "directCosts": 60,
+        "netProfit": 37.027,
+        "profitMargin": "33.66%",
+        "roi": "61.71%",
+        "breakEvenPrice": 58.194648300779036
+      }
+    },
+    {
+      "scenario": "CA Scenario 3: Coins & Paper Money Category (13.25% specific rate)",
+      "input": {
+        "region": "CA",
+        "categoryId": "ca-coins-paper-money",
+        "sellerType": "standard",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "13.250%",
+        "finalValueFee": 14.575000000000001,
+        "perOrderFee": 0.4,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 14.975000000000001,
+        "directCosts": 60,
+        "netProfit": 35.025000000000006,
+        "profitMargin": "31.84%",
+        "roi": "58.38%",
+        "breakEvenPrice": 59.62536023054756
+      }
+    },
+    {
+      "scenario": "CA Scenario 4: Low Value Order (C$8 + C$1 ship <= C$10 threshold)",
+      "input": {
+        "region": "CA",
+        "categoryId": "ca-standard",
+        "sellerType": "standard",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 8,
+        "shippingCharged": 1,
+        "itemCost": 2,
+        "shippingCost": 1,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 9,
+        "finalValueFeeRateEffective": "13.600%",
+        "finalValueFee": 1.2240000000000002,
+        "perOrderFee": 0.3,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 1.5240000000000002,
+        "directCosts": 3,
+        "netProfit": 4.476,
+        "profitMargin": "49.73%",
+        "roi": "149.20%",
+        "breakEvenPrice": 2.819444444444444
+      }
+    }
+  ],
+  "AU": [
+    {
+      "scenario": "AU Scenario 1: Private Seller Under AU$25k Threshold (0% FVF Exemption)",
+      "input": {
+        "region": "AU",
+        "categoryId": "au-standard",
+        "sellerType": "private",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "0.000%",
+        "finalValueFee": 0,
+        "perOrderFee": 0,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 0,
+        "directCosts": 60,
+        "netProfit": 50,
+        "profitMargin": "45.45%",
+        "roi": "83.33%",
+        "breakEvenPrice": 50
+      }
+    },
+    {
+      "scenario": "AU Scenario 2: Standard Seller >AU$25k (13.4% FVF + A$0.30 fixed order fee)",
+      "input": {
+        "region": "AU",
+        "categoryId": "au-standard",
+        "sellerType": "standard",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "13.400%",
+        "finalValueFee": 14.74,
+        "perOrderFee": 0.3,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 15.040000000000001,
+        "directCosts": 60,
+        "netProfit": 34.959999999999994,
+        "profitMargin": "31.78%",
+        "roi": "58.27%",
+        "breakEvenPrice": 59.63048498845265
+      }
+    },
+    {
+      "scenario": "AU Scenario 3: Featured Store + Top Rated (A$110 total sale)",
+      "input": {
+        "region": "AU",
+        "categoryId": "au-standard",
+        "sellerType": "standard",
+        "storeSubscription": "basic",
+        "sellerLevel": "top_rated",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "11.250%",
+        "finalValueFee": 12.375,
+        "perOrderFee": 0.3,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 12.675,
+        "directCosts": 60,
+        "netProfit": 37.325,
+        "profitMargin": "33.93%",
+        "roi": "62.21%",
+        "breakEvenPrice": 57.94366197183099
+      }
+    }
+  ],
+  "DE": [
+    {
+      "scenario": "DE Scenario 1: Privatverkäufer (0% Verkaufsprovision)",
+      "input": {
+        "region": "DE",
+        "categoryId": "de-standard",
+        "sellerType": "private",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "0.000%",
+        "finalValueFee": 0,
+        "perOrderFee": 0,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 0,
+        "directCosts": 60,
+        "netProfit": 50,
+        "profitMargin": "45.45%",
+        "roi": "83.33%",
+        "breakEvenPrice": 50
+      }
+    },
+    {
+      "scenario": "DE Scenario 2: Gewerblicher Verkäufer (€110 total > 10 € threshold -> 0,45 € Bestellgebühr)",
+      "input": {
+        "region": "DE",
+        "categoryId": "de-standard",
+        "sellerType": "business",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "12.000%",
+        "finalValueFee": 13.2,
+        "perOrderFee": 0.45,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 13.649999999999999,
+        "directCosts": 60,
+        "netProfit": 36.349999999999994,
+        "profitMargin": "33.05%",
+        "roi": "60.58%",
+        "breakEvenPrice": 58.69318181818183
+      }
+    },
+    {
+      "scenario": "DE Scenario 3: Basis Shop + Top-Bewertung (110 € Verkauf -> 0,45 € Bestellgebühr)",
+      "input": {
+        "region": "DE",
+        "categoryId": "de-standard",
+        "sellerType": "business",
+        "storeSubscription": "basic",
+        "sellerLevel": "top_rated",
+        "soldPrice": 100,
+        "shippingCharged": 10,
+        "itemCost": 50,
+        "shippingCost": 10,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 110,
+        "finalValueFeeRateEffective": "9.990%",
+        "finalValueFee": 10.989,
+        "perOrderFee": 0.45,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 11.439,
+        "directCosts": 60,
+        "netProfit": 38.56100000000001,
+        "profitMargin": "35.06%",
+        "roi": "64.27%",
+        "breakEvenPrice": 57.15920453282969
+      }
+    },
+    {
+      "scenario": "DE Scenario 4: Gewerblich Low-Value Order (€8 + €1 ship = €9 <= 10 € threshold -> 0,35 € Bestellgebühr)",
+      "input": {
+        "region": "DE",
+        "categoryId": "de-standard",
+        "sellerType": "business",
+        "storeSubscription": "none",
+        "sellerLevel": "above_standard",
+        "soldPrice": 8,
+        "shippingCharged": 1,
+        "itemCost": 2,
+        "shippingCost": 1,
+        "adRatePercent": 0,
+        "otherCosts": 0,
+        "international": false
+      },
+      "output": {
+        "totalRevenue": 9,
+        "finalValueFeeRateEffective": "12.000%",
+        "finalValueFee": 1.08,
+        "perOrderFee": 0.35,
+        "regulatoryFee": 0,
+        "internationalFee": 0,
+        "adFee": 0,
+        "totalFees": 1.4300000000000002,
+        "directCosts": 3,
+        "netProfit": 4.57,
+        "profitMargin": "50.78%",
+        "roi": "152.33%",
+        "breakEvenPrice": 2.806818181818182
+      }
+    }
+  ]
+}
