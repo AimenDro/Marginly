@@ -7,6 +7,16 @@ interface SEOHeadProps {
 
 export const SEOHead: React.FC<SEOHeadProps> = ({ content }) => {
   useEffect(() => {
+    const isBrowser = typeof window !== 'undefined';
+    const hostname = isBrowser ? window.location.hostname : '';
+    const isVercelPreview = hostname.includes('vercel.app') || hostname === 'localhost';
+
+    const baseSiteUrl =
+      import.meta.env.VITE_SITE_URL ||
+      (isBrowser && !isVercelPreview ? window.location.origin : 'https://marginly-liard.vercel.app');
+
+    const canonicalUrl = `${baseSiteUrl}/${content.slug}`;
+
     // 1. Update Title
     document.title = content.metaTitle;
 
@@ -19,21 +29,34 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ content }) => {
     }
     metaDesc.setAttribute('content', content.metaDescription);
 
-    // 3. Update Canonical Link
+    // 3. Update Robots Meta Tag (Noindex on Vercel Preview/Dev)
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.setAttribute('name', 'robots');
+      document.head.appendChild(robotsMeta);
+    }
+    if (isVercelPreview || import.meta.env.VITE_NO_INDEX === 'true') {
+      robotsMeta.setAttribute('content', 'noindex, nofollow');
+    } else {
+      robotsMeta.setAttribute('content', 'index, follow');
+    }
+
+    // 4. Update Canonical Link
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
       canonicalLink.setAttribute('rel', 'canonical');
       document.head.appendChild(canonicalLink);
     }
-    canonicalLink.setAttribute('href', content.canonicalUrl);
+    canonicalLink.setAttribute('href', canonicalUrl);
 
-    // 4. Inject JSON-LD Structured Data Schema (WebApplication + FAQPage)
+    // 5. Inject JSON-LD Structured Data Schema (WebApplication + FAQPage)
     const webAppSchema = {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: `FeeVibe eBay ${content.regionId} Fee Calculator`,
-      url: content.canonicalUrl,
+      url: canonicalUrl,
       description: content.metaDescription,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Any',

@@ -16,13 +16,29 @@ if (!fs.existsSync(distDir)) {
 const baseIndexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
 const todayDate = new Date().toISOString().split('T')[0];
 
+// Dynamic Base URL Configuration
+const BASE_SITE_URL = (
+  process.env.SITE_URL ||
+  process.env.VITE_SITE_URL ||
+  'https://marginly-liard.vercel.app'
+).replace(/\/$/, '');
+
+// Environment-conditional indexing: default to noindex for preview deployments
+const IS_FINAL_PRODUCTION =
+  process.env.IS_PRODUCTION === 'true' ||
+  (BASE_SITE_URL.includes('feevibe.com') || BASE_SITE_URL.includes('marginly.com'));
+
+const robotsMetaTag = IS_FINAL_PRODUCTION
+  ? '<meta name="robots" content="index, follow" />'
+  : '<meta name="robots" content="noindex, nofollow" />';
+
 const routes = [
   {
     path: '',
     isHomepage: true,
     title: 'FeeVibe — Accurate 2026 eBay Fee & Profit Calculator (5 Marketplaces)',
     description: 'Calculate exact eBay selling fees, store discounts, Promoted ad rates, net profit, margin, ROI, and break-even price across US, UK, Canada, Australia, and Germany. Free & updated Sep 2026.',
-    canonical: 'https://feevibe.com/',
+    canonical: `${BASE_SITE_URL}/`,
     priority: '1.0',
     changefreq: 'daily',
     h1: 'FeeVibe — Accurate eBay Fee & Profit Calculator (2026)',
@@ -46,7 +62,7 @@ const routes = [
     region: 'UK',
     title: 'eBay Fee Calculator UK 2026 — Free & Accurate | FeeVibe',
     description: 'Calculate your exact eBay UK selling fees and net profit instantly. Covers 0% private seller fees, business Final Value Fees, Shop discounts, and 0.42% regulatory operating fees. Updated Sep 2026.',
-    canonical: 'https://feevibe.com/uk',
+    canonical: `${BASE_SITE_URL}/uk`,
     priority: '0.9',
     changefreq: 'weekly',
     h1: 'eBay UK Fee Calculator — Calculate Final Value Fees & Seller Profit',
@@ -71,7 +87,7 @@ const routes = [
         <h2>How eBay UK Fees Work in 2026</h2>
         <ul>
           <li>Private Sellers: 0% Final Value Fees across standard categories.</li>
-          <li>Business Sellers: 12.8% standard FVF (9.9% Tech, 12% Fashion) + £0.30/£0.40 order fee + 0.42% Regulatory fee.</li>
+          <li>Business Sellers: 12.8% standard FVF + £0.30/£0.40 order fee + 0.42% Regulatory fee.</li>
           <li>Top Rated UK Sellers: 10% discount on Final Value Fee percentage.</li>
           <li>eBay Shop Subscriptions: Basic, Featured, and Anchor shops provide flat ~0.9pp FVF savings.</li>
         </ul>
@@ -83,7 +99,7 @@ const routes = [
     region: 'US',
     title: 'eBay Fee Calculator US 2026 — Free & Accurate | FeeVibe',
     description: 'Calculate your exact eBay US selling fees and net profit instantly. Covers 13.6% standard FVF, Store subscriptions, Top Rated 10% discount, and Promoted Listings. Updated Sep 2026.',
-    canonical: 'https://feevibe.com/us',
+    canonical: `${BASE_SITE_URL}/us`,
     priority: '0.9',
     changefreq: 'weekly',
     h1: 'eBay US Fee Calculator — Calculate Final Value Fees & Seller Profit',
@@ -109,7 +125,7 @@ const routes = [
     region: 'CA',
     title: 'eBay Fee Calculator Canada 2026 — Free & Accurate | FeeVibe',
     description: 'Calculate your exact eBay Canada selling fees and net profit in CAD. Covers 13.6% standard FVF and C$0.30/C$0.40 order fee. Up to date for 2026.',
-    canonical: 'https://feevibe.com/ca',
+    canonical: `${BASE_SITE_URL}/ca`,
     priority: '0.8',
     changefreq: 'weekly',
     h1: 'eBay Canada Fee Calculator — Calculate Final Value Fees & Seller Profit',
@@ -131,7 +147,7 @@ const routes = [
     region: 'AU',
     title: 'eBay Fee Calculator Australia 2026 — Free & Accurate | FeeVibe',
     description: 'Calculate your exact eBay Australia selling fees and net profit in AUD. Up to date for 2026.',
-    canonical: 'https://feevibe.com/au',
+    canonical: `${BASE_SITE_URL}/au`,
     priority: '0.8',
     changefreq: 'weekly',
     h1: 'eBay Australia Fee Calculator — Calculate Final Value Fees & Seller Profit',
@@ -153,7 +169,7 @@ const routes = [
     region: 'DE',
     title: 'eBay Gebührenrechner Deutschland 2026 — Kostenlos & Genau | FeeVibe',
     description: 'Berechne deine exakten eBay.de Verkaufsgebühren und deinen Gewinn. 0% Gebühren für Privatverkäufer, 12.0% und 0,35 € / 0,45 € für gewerbliche Händler. Stand Sep 2026.',
-    canonical: 'https://feevibe.com/de',
+    canonical: `${BASE_SITE_URL}/de`,
     priority: '0.8',
     changefreq: 'weekly',
     h1: 'eBay Gebührenrechner Deutschland — Verkaufsprovision & Gewinn berechnen',
@@ -187,8 +203,8 @@ routes.forEach((route) => {
   html = html.replace(/<title>.*?<\/title>/, `<title>${route.title}</title>`);
   html = html.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${route.description}" />`);
 
-  // Add canonical tag
-  html = html.replace('</head>', `  <link rel="canonical" href="${route.canonical}" />\n  </head>`);
+  // Add robots tag & canonical tag
+  html = html.replace('</head>', `  ${robotsMetaTag}\n  <link rel="canonical" href="${route.canonical}" />\n  </head>`);
 
   let schemas = [];
 
@@ -197,15 +213,15 @@ routes.forEach((route) => {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: 'FeeVibe',
-      url: 'https://feevibe.com',
+      url: route.canonical,
       description: route.description,
     };
     const orgSchema = {
       '@context': 'https://schema.org',
       '@type': 'Organization',
       name: 'FeeVibe',
-      url: 'https://feevibe.com',
-      logo: 'https://feevibe.com/assets/logo.svg',
+      url: route.canonical,
+      logo: `${BASE_SITE_URL}/assets/logo.svg`,
     };
     schemas = [websiteSchema, orgSchema];
   } else {
@@ -246,7 +262,7 @@ routes.forEach((route) => {
   html = html.replace('<div id="root"></div>', `<div id="root">${route.contentSummary}</div>`);
 
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf-8');
-  console.log(`Pre-rendered: ${route.path ? route.path + '/' : ''}index.html`);
+  console.log(`Pre-rendered: ${route.path ? route.path + '/' : ''}index.html (Canonical: ${route.canonical})`);
 });
 
 // 2. Generate sitemap.xml
@@ -271,11 +287,14 @@ if (fs.existsSync(publicDir)) {
 console.log('Generated sitemap.xml in dist/ and public/');
 
 // 3. Generate robots.txt
-const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: https://feevibe.com/sitemap.xml\n`;
+const robotsTxt = IS_FINAL_PRODUCTION
+  ? `User-agent: *\nAllow: /\n\nSitemap: ${BASE_SITE_URL}/sitemap.xml\n`
+  : `User-agent: *\nDisallow: /\n\n# Preview/staging deployment — noindex\n`;
+
 fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf-8');
 if (fs.existsSync(publicDir)) {
   fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf-8');
 }
-console.log('Generated robots.txt in dist/ and public/');
+console.log(`Generated robots.txt in dist/ and public/ (Disallow: ${!IS_FINAL_PRODUCTION})`);
 
 console.log('Static pre-rendering and Technical SEO complete!');
