@@ -22,7 +22,9 @@ calculations never leave your browser: history is stored only in `localStorage`.
 For a single listing (and optionally in bulk), Marginly calculates:
 
 - **Final Value Fee (FVF)** — the category percentage fee, after store and
-  seller-level adjustments
+  seller-level adjustments, tiered: the part of a sale above the
+  category's tier threshold is charged at the lower over-tier rate
+  (for example 2.35% above $7,500 for most US categories)
 - **Per-order fee** — the fixed fee per order ($0.30 / $0.40 in the US, UK
   and Canada; €0.35 / €0.45 in Germany; A$0.30 in Australia)
 - **International / cross-border fee** — 1.65% when the buyer is abroad
@@ -118,8 +120,11 @@ pipeline — each step adjusts the rate or adds one fee, in this order:
 3. **Top Rated discount** — the FVF % is multiplied by 0.90 (10% off).
 4. **Below Standard surcharge** — the FVF % is multiplied by 1.05
    (about 5% extra).
-5. **Final Value Fee amount** — the adjusted % applied to
-   sold price + shipping charged to the buyer.
+5. **Final Value Fee amount** — tiered: the part of
+   sold price + shipping charged to the buyer up to the category's tier
+   threshold is charged at the adjusted base rate; the part above the
+   threshold is charged at the adjusted over-tier rate (for example
+   2.35% above $7,500 for most US categories).
 6. **Per-order fee** — the fixed fee is added (not affected by discounts).
 7. **International fee** — plus 1.65% of the total, if cross-border is on.
 8. **Promoted ad fee** — plus ad rate % of the total sale amount.

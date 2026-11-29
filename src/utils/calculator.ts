@@ -12,7 +12,13 @@ import { REGIONS, CATEGORIES_BY_REGION } from '../data/ebayRates';
  *    ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809 periodically
  * 3. Top Rated Discount: FVF% = FVF% * 0.90 (10% discount on FVF percentage portion only)
  * 4. Below Standard Surcharge: FVF% = FVF% * 1.05 (approximate ~5% penalty on FVF %)
- * 5. Calculate FVF Amount: FVF% * (Sold Price + Shipping Charged to Buyer)
+ * 5. Calculate FVF Amount, tiered: the part of (Sold Price + Shipping
+ *    Charged to Buyer) up to the category's tierThreshold is charged at
+ *    the adjusted base rate; the part above the threshold is charged at
+ *    the adjusted over-tier rate (category.overTierPercent, e.g. 2.35%
+ *    above $7,500 for most US categories). Categories without a threshold
+ *    charge the whole amount at the base rate. The store discount and the
+ *    Top Rated / Below Standard adjustments apply to both tier rates.
  * 6. Add Per-Order Fee: + $0.30 or $0.40 (unaffected by discounts)
  * 7. Add International Fee: + 1.65% of total (if cross-border toggle is on)
  * 8. Add Promoted Ad Fee: + (Ad Rate % / 100) * (Sold Price + Shipping Charged to Buyer)
@@ -35,12 +41,24 @@ export function calculateEbayFees(input: CalculationInput): CalculationResult {
     ((input.region === 'UK' || input.region === 'DE') && input.sellerType === 'private') ||
     (input.region === 'AU' && input.sellerType === 'private');
 
-  // Step 1: Base Category FVF %
+  // Step 1: Base Category FVF % — and the tiered rate above the threshold.
+  //
+  // Tiered rates (eBay charges a lower % on the part of a sale above a
+  // threshold): every category in src/data/ebayRates.ts carries a
+  // tierThreshold (e.g. $7,500 for most US categories, $1,000 for US fine
+  // jewelry, £5,000 for most UK business categories) and an
+  // overTierPercent (e.g. 2.35% in the US) that applies only to the part
+  // of (sold price + shipping) above that threshold. The part up to the
+  // threshold is charged at the base rate. A category without a threshold
+  // has no tier: its over-tier rate falls back to the base rate.
   const baseRatePercent = category.basePercent;
-  let fvfRatePercent = baseRatePercent;
+  const tierThreshold = category.tierThreshold;
+  let fvfBaseRatePercent = baseRatePercent;
+  let fvfOverTierRatePercent = category.overTierPercent ?? baseRatePercent;
 
   // Step 2: Store Discount (Flat 0.9pp off for Basic, Premium, Anchor, Enterprise)
-  // Starter Store and No Store receive 0% discount
+  // Starter Store and No Store receive 0% discount. The discount applies
+  // to both tier rates, so a high-value sale keeps its tier split.
   const hasEligibleStore =
     input.storeSubscription === 'basic' ||
     input.storeSubscription === 'premium' ||
@@ -52,26 +70,43 @@ export function calculateEbayFees(input: CalculationInput): CalculationResult {
   if (storeDiscountPp > 0) {
     // approximate — category-specific variance possible, verify against
     // ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809 periodically
-    fvfRatePercent = Math.max(0, fvfRatePercent - storeDiscountPp);
+    fvfBaseRatePercent = Math.max(0, fvfBaseRatePercent - storeDiscountPp);
+    fvfOverTierRatePercent = Math.max(0, fvfOverTierRatePercent - storeDiscountPp);
   }
 
-  // Step 3: Top Rated Discount (10% discount on FVF percentage portion only)
+  // Steps 3 & 4: Top Rated Discount (10% off the FVF %) and Below Standard
+  // Surcharge (~5% extra on the FVF %). Both multiply the FVF %, so they
+  // apply to the base rate and the over-tier rate alike.
   const isTopRated = !isPrivateSeller && input.sellerLevel === 'top_rated';
-  if (isTopRated) {
-    fvfRatePercent = fvfRatePercent * 0.90;
-  }
-
-  // Step 4: Below Standard Surcharge (~5% penalty surcharge on FVF %)
   const isBelowStandard = !isPrivateSeller && input.sellerLevel === 'below_standard';
-  if (isBelowStandard) {
-    fvfRatePercent = fvfRatePercent * 1.05;
-  }
+  const sellerLevelMultiplier = isTopRated ? 0.9 : isBelowStandard ? 1.05 : 1;
+  // Rates before the seller-level multiplier, kept so the breakdown can
+  // show the level adjustment as the difference it makes.
+  const preLevelBaseRatePercent = fvfBaseRatePercent;
+  const preLevelOverTierRatePercent = fvfOverTierRatePercent;
+  fvfBaseRatePercent *= sellerLevelMultiplier;
+  fvfOverTierRatePercent *= sellerLevelMultiplier;
 
-  // Step 5: Calculate FVF Amount
+  // Step 5: Calculate FVF Amount, tiered.
+  const tieredFvf = (baseRate: number, overRate: number): number => {
+    if (totalRevenue <= 0) return 0;
+    if (tierThreshold === undefined || totalRevenue <= tierThreshold) {
+      return totalRevenue * (baseRate / 100);
+    }
+    return (
+      tierThreshold * (baseRate / 100) +
+      (totalRevenue - tierThreshold) * (overRate / 100)
+    );
+  };
   let finalValueFee = 0;
+  let fvfBeforeLevel = 0;
   if (!isPrivateSeller && totalRevenue > 0) {
-    finalValueFee = totalRevenue * (fvfRatePercent / 100);
+    fvfBeforeLevel = tieredFvf(preLevelBaseRatePercent, preLevelOverTierRatePercent);
+    finalValueFee = tieredFvf(fvfBaseRatePercent, fvfOverTierRatePercent);
   }
+  // Blended effective FVF % (final fee ÷ total sale amount), for display.
+  const fvfRatePercent =
+    !isPrivateSeller && totalRevenue > 0 ? (finalValueFee / totalRevenue) * 100 : 0;
 
   // Step 6: Fixed Per-Order Processing Fee (unaffected by discounts)
   // Official eBay tier structure:
@@ -121,11 +156,9 @@ export function calculateEbayFees(input: CalculationInput): CalculationResult {
 
   // Store discount comparison amount (in currency)
   const storeDiscount = !isPrivateSeller && storeDiscountPp > 0 ? totalRevenue * (storeDiscountPp / 100) : 0;
-  const sellerLevelAdjustment = isTopRated
-    ? -((totalRevenue * ((baseRatePercent - storeDiscountPp) / 100)) * 0.10)
-    : isBelowStandard
-    ? ((totalRevenue * ((baseRatePercent - storeDiscountPp) / 100)) * 0.05)
-    : 0;
+  // Seller-level adjustment: what the Top Rated discount saved, or what
+  // the Below Standard surcharge added, on the tiered FVF.
+  const sellerLevelAdjustment = finalValueFee - fvfBeforeLevel;
 
   // Sales Tax Transparency calculation
   let buyerSalesTax = 0;
@@ -140,13 +173,16 @@ export function calculateEbayFees(input: CalculationInput): CalculationResult {
   const totalChargedToBuyer = totalRevenue + buyerSalesTax;
 
   // Break-even Sold Price calculation
-  // Let P be sold price. R = P + shippingCharged.
-  // Net Profit = R - (r * R + fixedFee) - totalDirectCosts = 0
-  // R * (1 - r) = totalDirectCosts + fixedFee
-  // R = (totalDirectCosts + fixedFee) / (1 - r)
-  // P = R - shippingCharged
-  const combinedFeeRate =
-    (isPrivateSeller ? 0 : fvfRatePercent / 100) +
+  // Profit as a function of total revenue R is piecewise linear, because
+  // the FVF rate changes at the tier threshold. Solve each piece and keep
+  // the solution that lies in that piece's range:
+  //   below the threshold: R = (direct costs + per-order fee) / (1 - b - a)
+  //   above the threshold: R = (direct costs + per-order fee + T*(b - o)) / (1 - o - a)
+  // where b/o are the effective base/over-tier FVF rates (as fractions),
+  // a is the other proportional fees (ad + regulatory + international),
+  // and T is the tier threshold. With no tier, only the first formula
+  // applies; for private sellers b and o are both 0.
+  const proportionalFeeRate =
     (adRatePercent / 100) +
     (!isPrivateSeller && region.regulatoryFeeRate ? region.regulatoryFeeRate : 0) +
     (input.international ? 0.0165 : 0);
@@ -163,9 +199,22 @@ export function calculateEbayFees(input: CalculationInput): CalculationResult {
   const fixedCosts = totalDirectCosts + orderFeeForBreakEven;
   let breakEvenPrice = 0;
 
-  if (combinedFeeRate < 1) {
-    const breakEvenRevenue = fixedCosts / (1 - combinedFeeRate);
-    breakEvenPrice = Math.max(0, breakEvenRevenue - shippingCharged);
+  const baseRateFraction = isPrivateSeller ? 0 : fvfBaseRatePercent / 100;
+  const overRateFraction = isPrivateSeller ? 0 : fvfOverTierRatePercent / 100;
+  const belowThresholdDenominator = 1 - baseRateFraction - proportionalFeeRate;
+  if (belowThresholdDenominator > 0) {
+    const breakEvenRevenueBelow = fixedCosts / belowThresholdDenominator;
+    if (tierThreshold === undefined || breakEvenRevenueBelow <= tierThreshold) {
+      breakEvenPrice = Math.max(0, breakEvenRevenueBelow - shippingCharged);
+    } else {
+      const aboveThresholdDenominator = 1 - overRateFraction - proportionalFeeRate;
+      if (aboveThresholdDenominator > 0) {
+        const breakEvenRevenueAbove =
+          (fixedCosts + tierThreshold * (baseRateFraction - overRateFraction)) /
+          aboveThresholdDenominator;
+        breakEvenPrice = Math.max(0, breakEvenRevenueAbove - shippingCharged);
+      }
+    }
   }
 
   // Itemized breakdowns for result panel
@@ -180,12 +229,16 @@ export function calculateEbayFees(input: CalculationInput): CalculationResult {
       info: 'Sellers under this regional category/threshold enjoy 0% standard Final Value Fees.',
     });
   } else {
+    const tierInfo =
+      tierThreshold !== undefined && totalRevenue > tierThreshold
+        ? ` Tiered: $${tierThreshold.toFixed(2)} × ${fvfBaseRatePercent.toFixed(2)}% + $${(totalRevenue - tierThreshold).toFixed(2)} × ${fvfOverTierRatePercent.toFixed(2)}%.`
+        : '';
     breakdowns.push({
       id: 'fvf',
       label: 'Final Value Fee (Effective Category Rate)',
       amount: finalValueFee,
       rateStr: `${fvfRatePercent.toFixed(2)}%`,
-      info: `Calculated on total sale amount ($${totalRevenue.toFixed(2)}) based on ${category.name} (Base: ${baseRatePercent}%${storeDiscountPp > 0 ? ` − 0.9pp Store` : ''}${isTopRated ? ` − 10% Top Rated` : ''}${isBelowStandard ? ` + 5% Below Std` : ''}).`,
+      info: `Calculated on total sale amount ($${totalRevenue.toFixed(2)}) based on ${category.name} (Base: ${baseRatePercent}%${storeDiscountPp > 0 ? ` − 0.9pp Store` : ''}${isTopRated ? ` − 10% Top Rated` : ''}${isBelowStandard ? ` + 5% Below Std` : ''}).${tierInfo}`,
     });
 
     if (storeDiscountPp > 0) {

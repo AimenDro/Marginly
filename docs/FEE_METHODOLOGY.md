@@ -28,9 +28,17 @@ in this order. "Total sale amount" below always means
    by 0.90 (10% off the percentage only — not off the fixed fee).
 4. **Below Standard surcharge.** For Below Standard sellers, multiply
    the FVF % by 1.05 (about 5% extra).
-5. **Final Value Fee amount.** Adjusted FVF % × total sale amount.
-   Private sellers in the UK and Germany, and Australian private sellers
-   under the AU$25k threshold, pay 0% FVF here.
+5. **Final Value Fee amount, tiered.** The part of the total sale
+   amount up to the category's tier threshold is charged at the
+   adjusted base rate; the part above the threshold is charged at the
+   adjusted over-tier rate. For example, US "Most Categories" charges
+   13.6% on the first $7,500 and 2.35% above it, so a $8,000 sale pays
+   $7,500 × 13.6% + $500 × 2.35% = $1,031.75. A category with no
+   threshold charges the whole amount at the base rate. The store
+   discount and the Top Rated / Below Standard adjustments apply to
+   both tier rates. Private sellers in the UK and Germany, and
+   Australian private sellers under the AU$25k threshold, pay 0% FVF
+   here.
 6. **Per-order fee.** A fixed fee added on top, unaffected by any
    discount:
 
@@ -93,12 +101,13 @@ no international sale, no ads:
 
 ## Known limitations
 
-- **Tiered rates are not applied.** The rate tables store per-category
-  tier thresholds (`tierThreshold` / `overTierPercent`, for example
-  2.35% above $7,500 in the US) and per-category store rates
-  (`storeBasePercent`), but the current pipeline uses the base rate plus
-  the flat 0.9-point store discount. High-value sales above a tier
-  threshold may therefore be overestimated.
+- **Store rates are approximate.** The rate tables also store
+  per-category store rates (`storeBasePercent` /
+  `storeOverTierPercent`), but the pipeline still uses the flat
+  0.9-point store discount instead of those per-category store rates.
+  The tier split itself is applied — see step 5 — but a store
+  subscriber's rate may differ from eBay's category-specific store
+  rate.
 - **Store discount is approximate.** eBay's real store rates vary by
   category; the flat 0.9-point reduction is a simplification, as noted
   in the code comments.
