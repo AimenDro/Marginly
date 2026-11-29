@@ -185,7 +185,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
               <Award className="w-3.5 h-3.5 text-amber-500" />
               <span>Seller Performance Level</span>
             </span>
-            <Tooltip content="10% Top Rated discount applies to the Final Value Fee percentage portion for sellers based in the selling region. Below Standard sellers pay a penalty surcharge (~5%)." />
+            <Tooltip content="10% Top Rated discount applies to the Final Value Fee percentage portion for sellers based in the selling region. Below Standard sellers pay a penalty surcharge (6%)." />
           </label>
           <select
             value={input.sellerLevel || 'above_standard'}

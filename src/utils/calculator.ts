@@ -11,7 +11,7 @@ import { REGIONS, CATEGORIES_BY_REGION } from '../data/ebayRates';
  *    Note: approximate — category-specific variance possible, verify against
  *    ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809 periodically
  * 3. Top Rated Discount: FVF% = FVF% * 0.90 (10% discount on FVF percentage portion only)
- * 4. Below Standard Surcharge: FVF% = FVF% * 1.05 (approximate ~5% penalty on FVF %)
+ * 4. Below Standard Surcharge: FVF% = FVF% * 1.06 (6% surcharge on FVF %, matching SELLER_PERFORMANCE_LEVELS in ebayRates.ts)
  * 5. Calculate FVF Amount, tiered: the part of (Sold Price + Shipping
  *    Charged to Buyer) up to the category's tierThreshold is charged at
  *    the adjusted base rate; the part above the threshold is charged at
@@ -75,11 +75,11 @@ export function calculateEbayFees(input: CalculationInput): CalculationResult {
   }
 
   // Steps 3 & 4: Top Rated Discount (10% off the FVF %) and Below Standard
-  // Surcharge (~5% extra on the FVF %). Both multiply the FVF %, so they
+  // Surcharge (6% extra on the FVF %). Both multiply the FVF %, so they
   // apply to the base rate and the over-tier rate alike.
   const isTopRated = !isPrivateSeller && input.sellerLevel === 'top_rated';
   const isBelowStandard = !isPrivateSeller && input.sellerLevel === 'below_standard';
-  const sellerLevelMultiplier = isTopRated ? 0.9 : isBelowStandard ? 1.05 : 1;
+  const sellerLevelMultiplier = isTopRated ? 0.9 : isBelowStandard ? 1.06 : 1;
   // Rates before the seller-level multiplier, kept so the breakdown can
   // show the level adjustment as the difference it makes.
   const preLevelBaseRatePercent = fvfBaseRatePercent;
@@ -238,7 +238,7 @@ export function calculateEbayFees(input: CalculationInput): CalculationResult {
       label: 'Final Value Fee (Effective Category Rate)',
       amount: finalValueFee,
       rateStr: `${fvfRatePercent.toFixed(2)}%`,
-      info: `Calculated on total sale amount ($${totalRevenue.toFixed(2)}) based on ${category.name} (Base: ${baseRatePercent}%${storeDiscountPp > 0 ? ` − 0.9pp Store` : ''}${isTopRated ? ` − 10% Top Rated` : ''}${isBelowStandard ? ` + 5% Below Std` : ''}).${tierInfo}`,
+      info: `Calculated on total sale amount ($${totalRevenue.toFixed(2)}) based on ${category.name} (Base: ${baseRatePercent}%${storeDiscountPp > 0 ? ` − 0.9pp Store` : ''}${isTopRated ? ` − 10% Top Rated` : ''}${isBelowStandard ? ` + 6% Below Std` : ''}).${tierInfo}`,
     });
 
     if (storeDiscountPp > 0) {
@@ -264,10 +264,10 @@ export function calculateEbayFees(input: CalculationInput): CalculationResult {
     } else if (isBelowStandard) {
       breakdowns.push({
         id: 'below-standard-penalty',
-        label: 'Below Standard Performance Surcharge (~5%)',
+        label: 'Below Standard Performance Surcharge (+6%)',
         amount: sellerLevelAdjustment,
-        rateStr: '+5.00%',
-        info: 'Approximate 5% penalty rate on FVF percentage portion due to below standard seller level.',
+        rateStr: '+6.00%',
+        info: '6% surcharge on FVF percentage portion due to below standard seller level.',
       });
     }
 

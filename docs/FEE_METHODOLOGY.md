@@ -27,7 +27,7 @@ in this order. "Total sale amount" below always means
 3. **Top Rated discount.** For Top Rated sellers, multiply the FVF %
    by 0.90 (10% off the percentage only — not off the fixed fee).
 4. **Below Standard surcharge.** For Below Standard sellers, multiply
-   the FVF % by 1.05 (about 5% extra).
+   the FVF % by 1.06 (6% extra, matching the +6% in SELLER_PERFORMANCE_LEVELS).
 5. **Final Value Fee amount, tiered.** The part of the total sale
    amount up to the category's tier threshold is charged at the
    adjusted base rate; the part above the threshold is charged at the
@@ -111,9 +111,9 @@ no international sale, no ads:
 - **Store discount is approximate.** eBay's real store rates vary by
   category; the flat 0.9-point reduction is a simplification, as noted
   in the code comments.
-- **Below Standard surcharge is approximate.** The engine applies ×1.05
-  (~5%); the seller-level data in `ebayRates.ts` describes a 6%
-  surcharge. The engine's ~5% is what is actually calculated.
+- **Below Standard surcharge now matches the data.** The engine applies
+  ×1.06 (6%), the same surcharge described in
+  `SELLER_PERFORMANCE_LEVELS` in `ebayRates.ts`.
 - **Private sellers still pay some fees.** The 0% FVF exemption covers
   the final value fee and the per-order fee only; international and
   Promoted Listings ad fees still apply if those options are on.

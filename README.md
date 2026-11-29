@@ -65,7 +65,7 @@ electronics at 13.6% in the US, video game consoles at 9.0%, guitars at
 - **Store discounts** — Basic, Premium, Anchor and Enterprise Store
   subscriptions reduce the FVF rate by 0.9 percentage points
 - **Seller-level adjustments** — Top Rated sellers get 10% off the FVF
-  percentage; Below Standard sellers incur an approximate 5% surcharge
+  percentage; Below Standard sellers incur a 6% surcharge
 - **Promoted Listings** — enter your ad rate % and the ad fee is added
 - **International sales** — toggle the 1.65% cross-border fee
 - **Bulk mode** — multiply revenue, fees and profit by quantity
@@ -118,8 +118,8 @@ pipeline — each step adjusts the rate or adds one fee, in this order:
 2. **Store discount** — minus 0.9 percentage points for Basic, Premium,
    Anchor or Enterprise Store subscribers.
 3. **Top Rated discount** — the FVF % is multiplied by 0.90 (10% off).
-4. **Below Standard surcharge** — the FVF % is multiplied by 1.05
-   (about 5% extra).
+4. **Below Standard surcharge** — the FVF % is multiplied by 1.06
+   (6% extra).
 5. **Final Value Fee amount** — tiered: the part of
    sold price + shipping charged to the buyer up to the category's tier
    threshold is charged at the adjusted base rate; the part above the
@@ -200,7 +200,7 @@ Marginly is an independent estimation tool and is **not affiliated with,
 endorsed by, or sponsored by eBay Inc.** eBay changes its fees, category
 rates and seller rules regularly, and some figures used here are
 approximations (for example the flat 0.9-point Store discount and the
-~5% Below Standard surcharge). Treat every result as an estimate and
+6% Below Standard surcharge). Treat every result as an estimate and
 **verify the current fees on eBay Seller Center before listing or
 pricing an item**. Private-seller 0% rules in the UK, Germany and
 Australia have conditions and thresholds — check the linked source pages.
