@@ -1,5 +1,5 @@
 {
-  "name": "feevibe-ebay-calculator",
+  "name": "marginly",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -24,5 +24,16 @@
     "tailwindcss": "^3.4.17",
     "typescript": "~5.7.2",
     "vite": "^6.1.0"
+  },
+  "description": "Accurate 2026 eBay fee & profit calculator for US, UK, DE, AU and CA sellers",
+  "author": "Aimen Malik",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AimenDro/Marginly.git"
+  },
+  "homepage": "https://github.com/AimenDro/Marginly",
+  "bugs": {
+    "url": "https://github.com/AimenDro/Marginly/issues"
   }
 }
