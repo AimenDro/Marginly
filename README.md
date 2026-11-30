@@ -63,7 +63,9 @@ electronics at 13.6% in the US, video game consoles at 9.0%, guitars at
 - **Category rates** — searchable category picker with per-category base
   rates
 - **Store discounts** — Basic, Premium, Anchor and Enterprise Store
-  subscriptions reduce the FVF rate by 0.9 percentage points
+  subscriptions use the category's lower per-category store rate
+  (for example 13.6% → 12.7% for most US categories, 13.6% → 9.35%
+  for computers)
 - **Seller-level adjustments** — Top Rated sellers get 10% off the FVF
   percentage; Below Standard sellers incur a 6% surcharge
 - **Promoted Listings** — enter your ad rate % and the ad fee is added
@@ -115,8 +117,10 @@ The engine in `src/utils/calculator.ts` follows a 9-step, non-compounding
 pipeline — each step adjusts the rate or adds one fee, in this order:
 
 1. **Base category rate** — the FVF % for the chosen category.
-2. **Store discount** — minus 0.9 percentage points for Basic, Premium,
-   Anchor or Enterprise Store subscribers.
+2. **Store rates** — the category's per-category store rate
+   (`storeBasePercent` / `storeOverTierPercent`) for Basic, Premium,
+   Anchor or Enterprise Store subscribers (flat 0.9-point reduction
+   only where a category has no store rate).
 3. **Top Rated discount** — the FVF % is multiplied by 0.90 (10% off).
 4. **Below Standard surcharge** — the FVF % is multiplied by 1.06
    (6% extra).
@@ -199,7 +203,7 @@ marginly/
 Marginly is an independent estimation tool and is **not affiliated with,
 endorsed by, or sponsored by eBay Inc.** eBay changes its fees, category
 rates and seller rules regularly, and some figures used here are
-approximations (for example the flat 0.9-point Store discount and the
+approximations (for example the per-category Store rates and the
 6% Below Standard surcharge). Treat every result as an estimate and
 **verify the current fees on eBay Seller Center before listing or
 pricing an item**. Private-seller 0% rules in the UK, Germany and

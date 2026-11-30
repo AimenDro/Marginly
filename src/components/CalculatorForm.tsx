@@ -163,7 +163,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
               <Store className="w-3.5 h-3.5 text-brand-500" />
               <span>Store Subscription</span>
             </span>
-            <Tooltip content="Basic, Premium, Anchor & Enterprise Stores receive a flat ~0.9pp discount on FVF in most categories. Starter Store & No Store pay standard rates." />
+            <Tooltip content="Basic, Premium, Anchor & Enterprise Stores get the category's lower per-category store rate (e.g. 13.6% → 9.35% for computers). Starter Store & No Store pay standard rates." />
           </label>
           <select
             value={input.storeSubscription || 'none'}

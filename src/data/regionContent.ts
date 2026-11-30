@@ -72,7 +72,7 @@ export const REGION_SEO_DATA: Record<RegionId, RegionPageContent> = {
       bulletPoints: [
         'Standard General Rate (13.6%): Covers most everyday categories including electronics, home & garden, clothing, and toys.',
         'Tiered Fixed Order Fee: Orders $10.00 or less incur a $0.30 fee; orders over $10.00 incur a $0.40 fee.',
-        'Store Subscription: Basic, Premium, Anchor, and Enterprise store subscribers receive a flat ~0.9pp discount on FVF.',
+        'Store Subscription: Basic, Premium, Anchor, and Enterprise store subscribers get lower per-category store rates on FVF.',
         'Top Rated Seller (10% Off FVF): US sellers meeting Top Rated Plus criteria receive a 10% discount on the FVF percentage portion.',
       ],
     },
@@ -82,9 +82,9 @@ export const REGION_SEO_DATA: Record<RegionId, RegionPageContent> = {
         'Subscribing to a Basic, Premium, Anchor, or Enterprise Store provides lower category rates and thousands of monthly zero-insertion-fee listings.',
       tiers: [
         { name: 'Starter Store', discountText: '0% FVF discount (Standard 13.6%)', bestFor: 'Low volume sellers starting out' },
-        { name: 'Basic Store', discountText: '~0.9pp FVF discount on most categories (e.g., 13.6% → 12.7%) + 1,000 listings', bestFor: 'Active sellers with 250+ items' },
-        { name: 'Premium Store', discountText: '~0.9pp FVF discount + 10,000 listings', bestFor: 'High inventory volume sellers' },
-        { name: 'Anchor Store', discountText: '~0.9pp FVF discount + 25,000 listings & Concierge', bestFor: 'High-scale enterprise sellers' },
+        { name: 'Basic Store', discountText: 'Lower per-category store rates (e.g., 13.6% → 12.7% for most categories) + 1,000 listings', bestFor: 'Active sellers with 250+ items' },
+        { name: 'Premium Store', discountText: 'Lower per-category store rates + 10,000 listings', bestFor: 'High inventory volume sellers' },
+        { name: 'Anchor Store', discountText: 'Lower per-category store rates + 25,000 listings & Concierge', bestFor: 'High-scale enterprise sellers' },
       ],
     },
     topRatedInfo: {
@@ -123,7 +123,7 @@ export const REGION_SEO_DATA: Record<RegionId, RegionPageContent> = {
     },
     tipsToReduceFees: [
       'Maintain Top Rated Plus status for 10% off FVF percentage.',
-      'Consider a Basic Store once your monthly sales are consistent enough that the ~0.9% fee discount would exceed the monthly subscription cost (typically $2,500+/month in gross sales for most sellers).',
+      'Consider a Basic Store once your monthly sales are consistent enough that the lower store rates would exceed the monthly subscription cost (typically $2,500+/month in gross sales for most sellers).',
       'Use calculated shipping or build shipping into item price.',
       'Monitor Promoted Listings ROAS.',
     ],
@@ -171,12 +171,12 @@ export const REGION_SEO_DATA: Record<RegionId, RegionPageContent> = {
     storeSavings: {
       heading: 'eBay UK Shop Subscription Savings',
       description:
-        'eBay UK business sellers who subscribe to an eBay Shop benefit from lower variable category rates (a flat ~0.9 percentage points discount in standard categories) in addition to bundled monthly free listing allowances.',
+        'eBay UK business sellers who subscribe to an eBay Shop benefit from lower per-category variable rates in addition to bundled monthly free listing allowances.',
       tiers: [
         { name: 'No Shop / Starter', discountText: '0% FVF discount (Standard 12.8%)', bestFor: 'Casual or starting business accounts' },
-        { name: 'Basic Shop', discountText: '~0.9pp FVF discount (~11.9% variable) + inclusive listings', bestFor: 'Growing sellers with fixed-price inventory' },
-        { name: 'Featured Shop', discountText: '~0.9pp FVF discount + expanded listing allowance', bestFor: 'Established sellers with steady monthly volume' },
-        { name: 'Anchor Shop', discountText: '~0.9pp FVF discount + enterprise listing allowance & concierge', bestFor: 'High-volume brands and enterprise retailers' },
+        { name: 'Basic Shop', discountText: 'Lower per-category store rates (~11.9% variable) + inclusive listings', bestFor: 'Growing sellers with fixed-price inventory' },
+        { name: 'Featured Shop', discountText: 'Lower per-category store rates + expanded listing allowance', bestFor: 'Established sellers with steady monthly volume' },
+        { name: 'Anchor Shop', discountText: 'Lower per-category store rates + enterprise listing allowance & concierge', bestFor: 'High-volume brands and enterprise retailers' },
       ],
     },
     topRatedInfo: {
@@ -220,7 +220,7 @@ export const REGION_SEO_DATA: Record<RegionId, RegionPageContent> = {
     tipsToReduceFees: [
       'Utilize Private Selling Allowances: If selling personal, pre-owned belongings, list via a private account to retain 100% of your selling price with 0% FVF.',
       'Attain Top Rated Status: UK business sellers qualify for an immediate 10% reduction on variable Final Value Fees by meeting dispatch and tracking criteria.',
-      'Consider an eBay Shop once monthly sales volume is consistent enough that the 0.9pp fee discount and inclusive listing allotments exceed the monthly subscription cost (typically £2,000–£2,500+/month).',
+      'Consider an eBay Shop once monthly sales volume is consistent enough that the lower store rates and inclusive listing allotments exceed the monthly subscription cost (typically £2,000–£2,500+/month).',
       'Optimize Promoted Ad Rates: Instead of setting high default ad percentages (e.g. 10%+), test dynamic bid caps between 2% and 4% for competitive visibility without eroding margins.',
       'Accurate Royal Mail Package Dimensions: Package efficiently to ensure parcels stay within Small Parcel limits rather than triggering Medium Parcel pricing surcharges.',
     ],
@@ -267,7 +267,7 @@ export const REGION_SEO_DATA: Record<RegionId, RegionPageContent> = {
       bulletPoints: [
         'Standard Category Rate: 13.6% on first C$7,500 (13.25% Coins & Paper Money).',
         'Tiered Fixed Order Fee: C$0.30 for orders <= C$10.00; C$0.40 for orders > C$10.00.',
-        'Store Subscription: Basic, Premium, Anchor stores receive flat ~0.9pp FVF discount.',
+        'Store Subscription: Basic, Premium, Anchor stores receive lower per-category store rates on FVF.',
         'Top Rated Seller: 10% discount on the FVF percentage portion.',
       ],
     },
@@ -275,8 +275,8 @@ export const REGION_SEO_DATA: Record<RegionId, RegionPageContent> = {
       heading: 'eBay Canada Store Savings',
       description: 'Store subscribers receive discounted category fees in CAD.',
       tiers: [
-        { name: 'Basic Store', discountText: '~0.9pp FVF discount + 1,000 listings', bestFor: 'Active Canadian sellers' },
-        { name: 'Premium Store', discountText: '~0.9pp FVF discount + 10,000 listings', bestFor: 'High volume sellers' },
+        { name: 'Basic Store', discountText: 'Lower per-category store rates + 1,000 listings', bestFor: 'Active Canadian sellers' },
+        { name: 'Premium Store', discountText: 'Lower per-category store rates + 10,000 listings', bestFor: 'High volume sellers' },
       ],
     },
     topRatedInfo: {

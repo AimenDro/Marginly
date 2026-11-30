@@ -88,7 +88,7 @@ export const TrustAndSourcesSection: React.FC<TrustAndSourcesSectionProps> = ({ 
                 <span>Our Accuracy Commitment</span>
               </h4>
               <p className="leading-relaxed">
-                Fee estimates include adjustments for Store subscription tier (flat ~0.9pp discount for Basic+ stores), Top Rated Plus seller discount (10% off FVF percentage), and Promoted Listings ad rate, based on eBay's published policies as of September 2026. Below Standard seller penalties are approximate — please verify your exact rate in eBay Seller Hub.
+                Fee estimates include adjustments for Store subscription tier (per-category store rates for Basic+ stores), Top Rated Plus seller discount (10% off FVF percentage), and Promoted Listings ad rate, based on eBay's published policies as of September 2026. Below Standard seller penalties are approximate — please verify your exact rate in eBay Seller Hub.
               </p>
             </div>
           </div>

@@ -19,11 +19,14 @@ in this order. "Total sale amount" below always means
    category in the chosen region — for example 13.6% for most categories
    in the US, 12.8% for UK business sellers, 12.0% for German business
    sellers, 13.4% in Australia, 13.6% in Canada.
-2. **Store discount.** For Basic, Premium, Anchor or Enterprise Store
-   subscribers (or the "Store Subscriber" seller type), subtract
-   **0.9 percentage points** from the FVF %. Starter Store and no store
-   get no discount. This is a flat approximation — see
-   [Limitations](#known-limitations).
+2. **Store rates.** For Basic, Premium, Anchor or Enterprise Store
+   subscribers (or the "Store Subscriber" seller type), the FVF % is
+   the category's per-category store rate (`storeBasePercent` /
+   `storeOverTierPercent` in the rate card) instead of the standard
+   rate — for example 12.7% instead of 13.6% for most US categories,
+   but 9.35% instead of 13.6% for computers. Starter Store and no
+   store get no discount. A category with no store rate in the data
+   falls back to a flat 0.9-point reduction.
 3. **Top Rated discount.** For Top Rated sellers, multiply the FVF %
    by 0.90 (10% off the percentage only — not off the fixed fee).
 4. **Below Standard surcharge.** For Below Standard sellers, multiply
@@ -34,9 +37,9 @@ in this order. "Total sale amount" below always means
    adjusted over-tier rate. For example, US "Most Categories" charges
    13.6% on the first $7,500 and 2.35% above it, so a $8,000 sale pays
    $7,500 × 13.6% + $500 × 2.35% = $1,031.75. A category with no
-   threshold charges the whole amount at the base rate. The store
-   discount and the Top Rated / Below Standard adjustments apply to
-   both tier rates. Private sellers in the UK and Germany, and
+   threshold charges the whole amount at the base rate. The
+   per-category store rates and the Top Rated / Below Standard
+   adjustments apply to both tier rates. Private sellers in the UK and Germany, and
    Australian private sellers under the AU$25k threshold, pay 0% FVF
    here.
 6. **Per-order fee.** A fixed fee added on top, unaffected by any
@@ -101,16 +104,13 @@ no international sale, no ads:
 
 ## Known limitations
 
-- **Store rates are approximate.** The rate tables also store
-  per-category store rates (`storeBasePercent` /
-  `storeOverTierPercent`), but the pipeline still uses the flat
-  0.9-point store discount instead of those per-category store rates.
-  The tier split itself is applied — see step 5 — but a store
-  subscriber's rate may differ from eBay's category-specific store
-  rate.
-- **Store discount is approximate.** eBay's real store rates vary by
-  category; the flat 0.9-point reduction is a simplification, as noted
-  in the code comments.
+- **Store rates are per-category, still approximate.** The engine now
+  uses the per-category store rates (`storeBasePercent` /
+  `storeOverTierPercent`) from the rate card, falling back to a flat
+  0.9-point reduction only for a category with no store rate. Those
+  rates are themselves a snapshot from September 2026 — eBay's real
+  store rates vary by category and change over time, so verify against
+  the source pages in the README before relying on a figure.
 - **Below Standard surcharge now matches the data.** The engine applies
   ×1.06 (6%), the same surcharge described in
   `SELLER_PERFORMANCE_LEVELS` in `ebayRates.ts`.

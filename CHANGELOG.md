@@ -7,6 +7,16 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- **Per-category store rates are now used.** The rate tables always
+  stored per-category store rates (`storeBasePercent` /
+  `storeOverTierPercent`), but the engine applied a flat 0.9-point
+  reduction instead. Store subscribers now get the category's own
+  store rate — for example 9.35% instead of 13.6% for US computers,
+  13% / 7% instead of 15% / 9% for fine jewelry — and the store
+  saving shown is the exact FVF difference, including across the tier
+  threshold. Categories without a store rate fall back to the flat
+  0.9-point reduction, and categories whose store rate equals the
+  standard rate (e.g. sneakers $150+) now correctly show no saving.
 - **Tiered FVF rates are now applied.** The rate tables always stored
   per-category tier thresholds (`tierThreshold` / `overTierPercent`),
   but the engine charged the whole sale at the base rate. Now the part
@@ -22,10 +32,11 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- **Calculator test suite** — Vitest (`npm test`) with 16 tests covering
+- **Calculator test suite** — Vitest (`npm test`) with 21 tests covering
   the documented worked example, tiered rates (including the threshold
-  boundary), store / Top Rated / Below Standard adjustments, private
-  sellers, international and ad fees, and break-even.
+  boundary), per-category store rates, store / Top Rated / Below
+  Standard adjustments, private sellers, international and ad fees,
+  and break-even.
 - **CI workflow** — GitHub Actions runs `npm ci`, `npm test` and
   `npm run build` on pushes and pull requests to `main`.
 
