@@ -7,9 +7,12 @@ import { REGIONS, CATEGORIES_BY_REGION } from '../data/ebayRates';
  *
  * Exact 9-Step Non-Compounding Calculation Pipeline:
  * 1. Base Category FVF % (from category rate card)
- * 2. Store Discount: FVF% = Base FVF% - 0.9pp (for Basic, Premium, Anchor, Enterprise)
- *    Note: approximate — category-specific variance possible, verify against
- *    ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809 periodically
+ * 2. Store Rates: FVF% = the category's per-category store rate
+ *    (storeBasePercent / storeOverTierPercent from the rate card) for
+ *    Basic, Premium, Anchor, Enterprise subscribers. Categories without
+ *    a store rate fall back to Base FVF% - 0.9pp. A store rate can equal
+ *    the standard rate (e.g. sneakers $150+), in which case the store
+ *    saves nothing on that category.
  * 3. Top Rated Discount: FVF% = FVF% * 0.90 (10% discount on FVF percentage portion only)
  * 4. Below Standard Surcharge: FVF% = FVF% * 1.06 (6% surcharge on FVF %, matching SELLER_PERFORMANCE_LEVELS in ebayRates.ts)
  * 5. Calculate FVF Amount, tiered: the part of (Sold Price + Shipping
@@ -56,9 +59,12 @@ export function calculateEbayFees(input: CalculationInput): CalculationResult {
   let fvfBaseRatePercent = baseRatePercent;
   let fvfOverTierRatePercent = category.overTierPercent ?? baseRatePercent;
 
-  // Step 2: Store Discount (Flat 0.9pp off for Basic, Premium, Anchor, Enterprise)
-  // Starter Store and No Store receive 0% discount. The discount applies
-  // to both tier rates, so a high-value sale keeps its tier split.
+  // Step 2: Store Rates (per-category store rates from the rate card)
+  // Starter Store and No Store receive the standard rates. The store
+  // rates apply to both tier rates, so a high-value sale keeps its tier
+  // split. A category with no store rate in the data falls back to the
+  // old flat 0.9pp reduction, so the engine never breaks on a partial
+  // rate card.
   const hasEligibleStore =
     input.storeSubscription === 'basic' ||
     input.storeSubscription === 'premium' ||
@@ -66,13 +72,21 @@ export function calculateEbayFees(input: CalculationInput): CalculationResult {
     input.storeSubscription === 'enterprise' ||
     input.sellerType === 'store';
 
-  const storeDiscountPp = !isPrivateSeller && hasEligibleStore ? 0.90 : 0.0;
-  if (storeDiscountPp > 0) {
-    // approximate — category-specific variance possible, verify against
-    // ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809 periodically
-    fvfBaseRatePercent = Math.max(0, fvfBaseRatePercent - storeDiscountPp);
-    fvfOverTierRatePercent = Math.max(0, fvfOverTierRatePercent - storeDiscountPp);
+  const storeApplies = !isPrivateSeller && hasEligibleStore;
+  const storeBaseRatePercent = storeApplies
+    ? category.storeBasePercent ?? Math.max(0, baseRatePercent - 0.9)
+    : baseRatePercent;
+  const storeOverTierRatePercent = storeApplies
+    ? category.storeOverTierPercent ??
+      Math.max(0, (category.overTierPercent ?? baseRatePercent) - 0.9)
+    : fvfOverTierRatePercent;
+  if (storeApplies) {
+    fvfBaseRatePercent = storeBaseRatePercent;
+    fvfOverTierRatePercent = storeOverTierRatePercent;
   }
+  // How much the store lowers the base rate, for display (0 when the
+  // category's store rate equals its standard rate).
+  const storeDiscountPp = storeApplies ? baseRatePercent - storeBaseRatePercent : 0;
 
   // Steps 3 & 4: Top Rated Discount (10% off the FVF %) and Below Standard
   // Surcharge (6% extra on the FVF %). Both multiply the FVF %, so they
@@ -154,8 +168,17 @@ export function calculateEbayFees(input: CalculationInput): CalculationResult {
   const profitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
   const roi = totalDirectCosts > 0 ? (netProfit / totalDirectCosts) * 100 : 0;
 
-  // Store discount comparison amount (in currency)
-  const storeDiscount = !isPrivateSeller && storeDiscountPp > 0 ? totalRevenue * (storeDiscountPp / 100) : 0;
+  // Store discount comparison amount (in currency): what the store
+  // rates save on the FVF versus the standard rates, before the
+  // seller-level multiplier — exact for tiered sales, unlike the old
+  // flat totalRevenue × 0.9% figure.
+  const storeDiscount =
+    storeApplies && totalRevenue > 0
+      ? Math.max(
+          0,
+          tieredFvf(baseRatePercent, category.overTierPercent ?? baseRatePercent) - fvfBeforeLevel,
+        )
+      : 0;
   // Seller-level adjustment: what the Top Rated discount saved, or what
   // the Below Standard surcharge added, on the tiered FVF.
   const sellerLevelAdjustment = finalValueFee - fvfBeforeLevel;
@@ -238,16 +261,16 @@ export function calculateEbayFees(input: CalculationInput): CalculationResult {
       label: 'Final Value Fee (Effective Category Rate)',
       amount: finalValueFee,
       rateStr: `${fvfRatePercent.toFixed(2)}%`,
-      info: `Calculated on total sale amount ($${totalRevenue.toFixed(2)}) based on ${category.name} (Base: ${baseRatePercent}%${storeDiscountPp > 0 ? ` − 0.9pp Store` : ''}${isTopRated ? ` − 10% Top Rated` : ''}${isBelowStandard ? ` + 6% Below Std` : ''}).${tierInfo}`,
+      info: `Calculated on total sale amount ($${totalRevenue.toFixed(2)}) based on ${category.name} (Base: ${baseRatePercent}%${storeApplies ? ` Store: ${storeBaseRatePercent}%` : ''}${isTopRated ? ` − 10% Top Rated` : ''}${isBelowStandard ? ` + 6% Below Std` : ''}).${tierInfo}`,
     });
 
-    if (storeDiscountPp > 0) {
+    if (storeDiscount > 0) {
       breakdowns.push({
         id: 'store-savings',
-        label: 'Store Subscription Discount (-0.9pp)',
+        label: 'Store Subscription Discount',
         amount: -storeDiscount,
-        rateStr: '-0.90pp',
-        info: 'Flat 0.9 percentage point reduction off base category FVF for Basic+ Store tiers.',
+        rateStr: `-${storeDiscountPp.toFixed(2)}pp`,
+        info: `Per-category store rate (${storeBaseRatePercent}% instead of the standard ${baseRatePercent}% base rate).`,
         isDiscount: true,
       });
     }
