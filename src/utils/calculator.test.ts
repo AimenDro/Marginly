@@ -58,13 +58,16 @@ describe('tiered FVF rates', () => {
     expect(r.finalValueFee).toBeCloseTo(1020.02, 2);
   });
 
-  it('applies the store discount to both tier rates', () => {
+  it('applies the per-category store rates to both tier rates', () => {
     const r = calculateEbayFees(
       baseInput({ soldPrice: 8000, shippingCharged: 0, itemCost: 0, shippingCost: 0, storeSubscription: 'basic' }),
     );
-    // $7,500 × 12.7% + $500 × 1.45% = $959.75
-    expect(r.finalValueFee).toBeCloseTo(959.75, 2);
-    expect(r.totalFees).toBeCloseTo(960.15, 2);
+    // Store rates for most US categories are 12.7% / 2.35% (not the old
+    // flat base − 0.9pp on both tiers): $7,500 × 12.7% + $500 × 2.35% = $964.25
+    expect(r.finalValueFee).toBeCloseTo(964.25, 2);
+    expect(r.totalFees).toBeCloseTo(964.65, 2);
+    // Store saving vs the standard tiered FVF of $1,031.75
+    expect(r.storeDiscount).toBeCloseTo(67.5, 2);
   });
 
   it('uses the $1,000 / 9% tier for US fine jewelry', () => {
@@ -112,12 +115,74 @@ describe('seller-level adjustments', () => {
     expect(r.sellerLevelAdjustment).toBeCloseTo(-1.5, 2);
   });
 
-  it('applies the 0.9pp store discount without a tier', () => {
+  it('applies the per-category store rate without a tier', () => {
     const r = calculateEbayFees(baseInput({ storeSubscription: 'basic' }));
-    // 12.7% × $110 = $13.97; store saving $0.99
+    // Most US categories: store base 12.7% (13.6% − 0.9pp) × $110 = $13.97; store saving $0.99
     expect(r.finalValueFee).toBeCloseTo(13.97, 2);
     expect(r.totalFees).toBeCloseTo(14.37, 2);
     expect(r.storeDiscount).toBeCloseTo(0.99, 2);
+  });
+});
+
+describe('per-category store rates', () => {
+  it('uses the 9.35% store rate for computers, not 13.6% − 0.9pp', () => {
+    const r = calculateEbayFees(
+      baseInput({ categoryId: 'computers-tablets-networking', storeSubscription: 'basic' }),
+    );
+    // 9.35% × $110 = $10.29 (the flat 0.9pp discount would give $13.97)
+    expect(r.finalValueFee).toBeCloseTo(10.29, 2);
+    expect(r.totalFees).toBeCloseTo(10.69, 2);
+    // Saving vs the standard 13.6% FVF of $14.96
+    expect(r.storeDiscount).toBeCloseTo(4.68, 2);
+  });
+
+  it('uses the 13% / 7% store tier for US fine jewelry', () => {
+    const r = calculateEbayFees(
+      baseInput({ categoryId: 'fine-jewelry', soldPrice: 2000, shippingCharged: 0, itemCost: 0, shippingCost: 0, storeSubscription: 'basic' }),
+    );
+    // $1,000 × 13% + $1,000 × 7% = $200.00 (standard rates give $240.00)
+    expect(r.finalValueFee).toBeCloseTo(200, 2);
+    expect(r.totalFees).toBeCloseTo(200.4, 2);
+    expect(r.storeDiscount).toBeCloseTo(40, 2);
+  });
+
+  it('uses the 9% / 3% store tier for bullion', () => {
+    const r = calculateEbayFees(
+      baseInput({ categoryId: 'bullion-coins', soldPrice: 2000, shippingCharged: 0, itemCost: 0, shippingCost: 0, storeSubscription: 'basic' }),
+    );
+    // $1,500 × 9% + $500 × 3% = $150.00 (standard rates give $233.75)
+    expect(r.finalValueFee).toBeCloseTo(150, 2);
+    expect(r.storeDiscount).toBeCloseTo(83.75, 2);
+  });
+
+  it('saves nothing where the store rate equals the standard rate (sneakers $150+)', () => {
+    const r = calculateEbayFees(
+      baseInput({ categoryId: 'athletic-shoes-over-150', soldPrice: 200, shippingCharged: 0, itemCost: 0, shippingCost: 0, storeSubscription: 'basic' }),
+    );
+    expect(r.finalValueFee).toBeCloseTo(16, 2);
+    expect(r.storeDiscount).toBe(0);
+    expect(r.breakdowns.some((b) => b.id === 'store-savings')).toBe(false);
+  });
+
+  it('uses the 11.9% / 2.5% store tier for UK business sellers', () => {
+    const r = calculateEbayFees(
+      baseInput({
+        region: 'UK',
+        categoryId: 'most-categories-uk',
+        sellerType: 'business',
+        soldPrice: 6000,
+        shippingCharged: 0,
+        itemCost: 0,
+        shippingCost: 0,
+        storeSubscription: 'basic',
+      }),
+    );
+    // FVF £5,000 × 11.9% + £1,000 × 2.5% = £620.00 (standard rates give £670.00);
+    // regulatory 0.42% × £6,000 = £25.20
+    expect(r.finalValueFee).toBeCloseTo(620, 2);
+    expect(r.storeDiscount).toBeCloseTo(50, 2);
+    expect(r.regulatoryFee).toBeCloseTo(25.2, 2);
+    expect(r.totalFees).toBeCloseTo(645.6, 2);
   });
 });
 
